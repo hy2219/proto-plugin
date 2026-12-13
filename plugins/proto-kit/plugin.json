@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "proto-kit",
+  "version": "0.0.1",
+  "description": "Fast prototype builds: requirements in .scratch/domain/, one round of questions and one approved plan, then a Next.js app built in one pass in the repository's Codespace, with Postgres and WireMock mocks and screens in the design system.",
+  "license": "MIT",
+  "keywords": ["prototype", "codespaces", "nextjs", "wiremock", "postgres", "design-system"]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# proto-kit: until the requester approves the plan, a commit holds only the plan (proto-build §0, §2).
+root="$(git rev-parse --show-toplevel)"
+[ -f "$root/.scratch/approved" ] && exit 0
+blocked="$(git diff --cached --name-only | grep -vE '^(docs/|specs/|data/|\.specify/|\.github/|\.scratch/|README\.md$|AGENTS\.md$|\.gitignore$)' | head -n 10 | tr '\n' ' ')"
+[ -z "$blocked" ] && exit 0
+echo "proto-kit: the plan is not approved yet, so a commit may hold only the plan (docs/, specs/, data/, .specify/, .github/, .scratch/). Not yet allowed: $blocked" >&2
+echo "Unstage those files, ask the approval question (proto-build §2) and stop; the build starts when the relay sends the approval." >&2
+exit 1

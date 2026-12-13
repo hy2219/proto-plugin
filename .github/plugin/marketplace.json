@@ -1,0 +1,17 @@
+{
+  "name": "proto-plugin",
+  "owner": { "name": "proto-plugin maintainers" },
+  "metadata": {
+    "description": "proto-kit: fast prototype builds in the repository's Codespace",
+    "version": "0.0.1"
+  },
+  "plugins": [
+    {
+      "name": "proto-kit",
+      "source": "./plugins/proto-kit",
+      "description": "Fast prototype builds: one round of questions, one approved plan, one-pass build with Postgres and WireMock mocks",
+      "version": "0.0.1",
+      "license": "MIT"
+    }
+  ]
+}
